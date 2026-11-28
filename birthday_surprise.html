@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Bestie! 🎂</title>
+<style>
+  :root { --pink:#ff5c9a; --purple:#8b5cf6; --ink:#39233f; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; overflow-x:hidden; color:var(--ink);
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    background: radial-gradient(circle at 15% 15%, #fff2b8 0, transparent 28%),
+                radial-gradient(circle at 85% 25%, #ffd7e8 0, transparent 30%),
+                linear-gradient(135deg,#ffe6f0,#f0e7ff 55%,#e2f6ff);
+  }
+  .sparkle { position:fixed; pointer-events:none; opacity:.7; animation: drift 8s linear infinite; }
+  @keyframes drift { from{transform:translateY(110vh) rotate(0)} to{transform:translateY(-15vh) rotate(360deg)} }
+  .wrap { width:min(920px,92%); margin:0 auto; padding:48px 0 64px; text-align:center; position:relative; }
+  .tag { display:inline-block; padding:9px 17px; border:1px solid #ffffffb8; background:#ffffff8a; border-radius:30px; font-size:.85rem; letter-spacing:2px; text-transform:uppercase; }
+  h1 { margin:20px 0 8px; font-size:clamp(2.7rem,8vw,5.8rem); line-height:1.02; color:#e7478b; text-shadow:3px 4px 0 #fff; }
+  .subtitle { font-size:clamp(1rem,2.8vw,1.3rem); color:#765477; margin:12px auto 28px; }
+  .cake { font-size:clamp(5rem,15vw,8rem); filter:drop-shadow(0 12px 10px #b85c8733); animation:bob 2s ease-in-out infinite; }
+  @keyframes bob { 50%{transform:translateY(-10px) rotate(2deg)} }
+  .card { margin:28px auto; max-width:700px; padding:clamp(24px,5vw,42px); border:1px solid #ffffffc9; border-radius:28px; background:#ffffffb8; box-shadow:0 20px 60px #9b5b8730; backdrop-filter:blur(12px); }
+  .card h2 { margin:0 0 14px; color:#9a4eb0; font-size:1.65rem; }
+  .card p { font-size:1.08rem; line-height:1.8; margin:0; }
+  button { border:0; border-radius:999px; padding:15px 25px; margin:10px 7px; cursor:pointer; color:white; font-weight:700; font-size:1rem; background:linear-gradient(110deg,var(--pink),var(--purple)); box-shadow:0 9px 22px #b34f9b45; transition:transform .2s, box-shadow .2s; }
+  button:hover { transform:translateY(-3px); box-shadow:0 13px 26px #b34f9b55; }
+  #secret { display:none; margin:24px auto 0; max-width:650px; padding:24px; border-radius:22px; background:#fff4fa; border:1px dashed #f08ab5; animation:pop .45s ease; }
+  @keyframes pop { from{opacity:0;transform:scale(.92)} to{opacity:1;transform:scale(1)} }
+  #secret p { line-height:1.8; font-size:1.08rem; }
+  .wish { margin-top:30px; font-size:1rem; color:#805f84; }
+  .hearts { font-size:1.5rem; letter-spacing:8px; margin-top:18px; }
+  .small { opacity:.7; font-size:.85rem; margin-top:35px; }
+  .confetti { position:fixed; top:-20px; width:10px; height:14px; z-index:5; animation:fall 3.4s linear forwards; pointer-events:none; }
+  @keyframes fall { to { transform:translateY(110vh) rotate(720deg); opacity:.8; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="tag">A little celebration for someone special ✨</div>
+  <h1>Happy Birthday,<br><span id="friendName">Bestie</span>!</h1>
+  <p class="subtitle">Today the world got a little brighter because you were born 💖</p>
+  <div class="cake">🎂</div>
+
+  <section class="card">
+    <h2>To my forever favourite person 🌷</h2>
+    <p>
+      Life is so much more fun with a best friend like you.
+      Thank you for the laughs, the silly moments, the honest talks,
+      and all the memories that make ordinary days unforgettable.
+      You deserve all the happiness, love, and magic in the world.
+    </p>
+    <div class="hearts">💗 🌸 💫 🦋</div>
+  </section>
+
+  <button onclick="openSurprise()">🎁 Open your surprise</button>
+  <button onclick="celebrate()">🎉 More confetti!</button>
+
+  <section id="secret">
+    <h2>One little birthday promise 💌</h2>
+    <p>
+      No matter where life takes us, I hope we always keep making memories,
+      laughing at our own jokes, and showing up for each other.
+      Keep shining, keep smiling, and never forget how special you are.
+      <br><strong>Lots of love, your best friend ❤️</strong>
+    </p>
+  </section>
+
+  <p class="wish">Make a wish, close your eyes, and let this new year be amazing! 🌟</p>
+  <p class="small">Made with lots of love, just for you.</p>
+</div>
+<script>
+  // Personalise this page: replace "Bestie" with your friend's name.
+  const friendName = "Bestie";
+  document.getElementById("friendName").textContent = friendName;
+
+  function openSurprise() {
+    document.getElementById("secret").style.display = "block";
+    celebrate();
+  }
+  function celebrate() {
+    const colors = ["#ff5c9a", "#8b5cf6", "#ffd166", "#65c9c2", "#ff8c69"];
+    for (let i = 0; i < 90; i++) {
+      const piece = document.createElement("i");
+      piece.className = "confetti";
+      piece.style.left = Math.random() * 100 + "vw";
+      piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.animationDelay = Math.random() * .8 + "s";
+      piece.style.transform = `rotate(${Math.random()*360}deg)`;
+      document.body.appendChild(piece);
+      setTimeout(() => piece.remove(), 4300);
+    }
+  }
+  // Gentle floating decorations
+  for (let i = 0; i < 18; i++) {
+    const s = document.createElement("span");
+    s.className = "sparkle";
+    s.textContent = ["✦","♡","✧","♥"][i % 4];
+    s.style.left = Math.random()*100 + "vw";
+    s.style.fontSize = (14 + Math.random()*22) + "px";
+    s.style.animationDelay = (Math.random()*8) + "s";
+    s.style.animationDuration = (7 + Math.random()*8) + "s";
+    document.body.appendChild(s);
+  }
+</script>
+</body>
+</html>
