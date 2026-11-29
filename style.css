@@ -212,6 +212,71 @@ button:hover {
   font-size:1.3rem;
 }
 
+.memory-carousel-section {
+  max-width:850px;
+  margin:45px auto;
+}
+
+.carousel-track {
+  position:relative;
+  display:flex;
+  gap:16px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+}
+
+.carousel-track::-webkit-scrollbar {
+  display:none;
+}
+
+.carousel-slide {
+  flex:0 0 calc((100% - 32px) / 3);
+  min-width:0;
+  scroll-snap-align:start;
+}
+
+.carousel-slide img {
+  height:auto;
+  max-height:75vh;
+  object-fit:contain;
+  background:#fff;
+}
+
+.carousel-controls {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  margin-top:16px;
+}
+
+.carousel-control {
+  width:44px;
+  height:44px;
+  min-width:44px;
+  padding:0;
+  margin:0;
+  font-size:1.7rem;
+  line-height:1;
+}
+
+.carousel-control:disabled {
+  cursor:not-allowed;
+  opacity:.45;
+  transform:none;
+}
+
+.carousel-status {
+  min-width:145px;
+  margin:0;
+  color:#805f84;
+  font-size:.9rem;
+  text-align:center;
+}
+
 /* COUPON SECTION */
 
 .coupon-section {
@@ -308,6 +373,33 @@ button:hover {
   pointer-events:none;
 }
 
+.birthday-banner {
+  position:fixed;
+  top:24px;
+  left:50%;
+  z-index:90;
+  width:max-content;
+  max-width:calc(100% - 32px);
+  padding:14px 24px;
+  border:1px solid #ffffffd9;
+  border-radius:999px;
+  background:linear-gradient(110deg,var(--pink),var(--purple));
+  box-shadow:0 12px 30px #5d267866;
+  color:#fff;
+  font-size:clamp(1.1rem,5vw,1.8rem);
+  font-weight:800;
+  text-align:center;
+  pointer-events:none;
+  animation:birthday-banner-pop 3s ease forwards;
+}
+
+@keyframes birthday-banner-pop {
+  0% { opacity:0;transform:translate(-50%,-18px) scale(.8); }
+  15% { opacity:1;transform:translate(-50%,0) scale(1.05); }
+  25%,75% { opacity:1;transform:translate(-50%,0) scale(1); }
+  100% { opacity:0;transform:translate(-50%,-10px) scale(.96); }
+}
+
 @keyframes fall {
   to {
     transform:translateY(110vh) rotate(720deg);
@@ -327,5 +419,17 @@ button:hover {
 
   .photo-card p {
     font-size:.85rem;
+  }
+}
+
+@media(max-width:600px) {
+  .carousel-slide {
+    flex-basis:100%;
+  }
+
+  .carousel-slide img {
+    height:auto;
+    max-height:75vh;
+    object-fit:contain;
   }
 }

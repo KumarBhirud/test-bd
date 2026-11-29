@@ -64,7 +64,14 @@ function celebrate() {
     "#ff8c69"
   ];
 
-  for (let i = 0; i < 90; i++) {
+  const banner = document.createElement("div");
+  banner.className = "birthday-banner";
+  banner.textContent = "🎉 Happy Birthday! 🎂";
+  banner.setAttribute("aria-hidden", "true");
+  document.body.appendChild(banner);
+  setTimeout(() => banner.remove(), 3000);
+
+  for (let i = 0; i < 120; i++) {
 
     const piece = document.createElement("i");
 
@@ -148,4 +155,102 @@ for (let i = 0; i < 18; i++) {
 
   document.body.appendChild(s);
 
+}
+
+window.setInterval(celebrate, 3000);
+
+const carouselTrack = document.getElementById("memory-carousel-track");
+
+if (carouselTrack) {
+  const slides = Array.from(carouselTrack.querySelectorAll(".carousel-slide"));
+  const previousButton = document.getElementById("memory-carousel-previous");
+  const nextButton = document.getElementById("memory-carousel-next");
+  const status = document.getElementById("memory-carousel-status");
+  const carouselSection = carouselTrack.closest(".memory-carousel-section");
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let carouselPaused = false;
+
+  function getVisibleSlideCount() {
+    return window.matchMedia("(max-width: 600px)").matches ? 1 : 3;
+  }
+
+  function getCurrentSlideIndex() {
+    const trackLeft = carouselTrack.getBoundingClientRect().left;
+    return slides.reduce((closestIndex, slide, index) => {
+      const currentDistance = Math.abs(slide.getBoundingClientRect().left - trackLeft);
+      const closestDistance = Math.abs(
+        slides[closestIndex].getBoundingClientRect().left - trackLeft
+      );
+      return currentDistance < closestDistance ? index : closestIndex;
+    }, 0);
+  }
+
+  function updateCarouselControls() {
+    const currentIndex = getCurrentSlideIndex();
+    const visibleCount = getVisibleSlideCount();
+    const lastIndex = Math.max(0, slides.length - visibleCount);
+
+    previousButton.disabled = currentIndex === 0;
+    nextButton.disabled = currentIndex >= lastIndex;
+    status.textContent =
+      `Showing ${currentIndex + 1}-${Math.min(currentIndex + visibleCount, slides.length)} of ${slides.length} memories`;
+  }
+
+  function moveCarousel(direction) {
+    const visibleCount = getVisibleSlideCount();
+    const lastIndex = Math.max(0, slides.length - visibleCount);
+    const nextIndex = Math.max(
+      0,
+      Math.min(lastIndex, getCurrentSlideIndex() + direction * visibleCount)
+    );
+
+    carouselTrack.scrollTo({
+      left: slides[nextIndex].offsetLeft,
+      behavior:"smooth"
+    });
+  }
+
+  previousButton.addEventListener("click", () => moveCarousel(-1));
+  nextButton.addEventListener("click", () => moveCarousel(1));
+  carouselTrack.addEventListener("scroll", updateCarouselControls, { passive:true });
+  carouselSection.addEventListener("mouseenter", () => {
+    carouselPaused = true;
+  });
+  carouselSection.addEventListener("mouseleave", () => {
+    carouselPaused = false;
+  });
+  carouselSection.addEventListener("focusin", () => {
+    carouselPaused = true;
+  });
+  carouselSection.addEventListener("focusout", (event) => {
+    if (!carouselSection.contains(event.relatedTarget)) {
+      carouselPaused = false;
+    }
+  });
+  window.addEventListener("resize", () => {
+    const lastIndex = Math.max(0, slides.length - getVisibleSlideCount());
+    const currentIndex = Math.min(getCurrentSlideIndex(), lastIndex);
+    carouselTrack.scrollTo({
+      left: slides[currentIndex].offsetLeft,
+      behavior:"auto"
+    });
+    updateCarouselControls();
+  });
+  updateCarouselControls();
+
+  if (!prefersReducedMotion) {
+    window.setInterval(() => {
+      if (carouselPaused) {
+        return;
+      }
+
+      const lastIndex = Math.max(0, slides.length - getVisibleSlideCount());
+      const currentIndex = getCurrentSlideIndex();
+      const nextIndex = currentIndex >= lastIndex ? 0 : currentIndex + 1;
+      carouselTrack.scrollTo({
+        left: slides[nextIndex].offsetLeft,
+        behavior:"smooth"
+      });
+    }, 2000);
+  }
 }
