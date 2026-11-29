@@ -251,6 +251,6 @@ if (carouselTrack) {
         left: slides[nextIndex].offsetLeft,
         behavior:"smooth"
       });
-    }, 2000);
+    }, 4000);
   }
 }
